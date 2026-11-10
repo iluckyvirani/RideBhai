@@ -194,17 +194,13 @@ export const HotelsBrowseView: React.FC<HotelsBrowseViewProps> = ({ onOpenDetail
                   e.stopPropagation();
                   shareHotelListing(hotel);
                 }}
-                className="absolute top-2.5 left-2.5 z-10 p-2 rounded-xl bg-white/90 hover:bg-[#25D366] hover:text-white text-[#1C1C1C] shadow-xs transition-all active-press"
+                className="absolute top-2.5 left-2.5 z-10 p-2.5 rounded-xl bg-black/60 backdrop-blur-sm border border-white/20 hover:bg-[#25D366] hover:border-[#25D366] text-white shadow-lg transition-all active-press"
                 title="Share hotel"
               >
-                <Share2 className="w-3.5 h-3.5" />
+                <Share2 className="w-4 h-4" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => onOpenDetails(hotel)}
-                className="w-full text-left active-press"
-              >
+              <div>
                 <div className="relative w-full h-44 bg-[#FAF6EE]">
                   {hotel.images[0] ? (
                     <img src={hotel.images[0]} alt={hotel.title} className="w-full h-full object-cover" />
@@ -262,8 +258,16 @@ export const HotelsBrowseView: React.FC<HotelsBrowseViewProps> = ({ onOpenDetail
                       <p className="text-[9px] text-[#9E9E9E] font-bold">Per Night</p>
                     </div>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenDetails(hotel)}
+                    className="w-full py-2.5 rounded-2xl bg-[#1C1C1C] text-white text-xs font-extrabold active-press"
+                  >
+                    View Details
+                  </button>
                 </div>
-              </button>
+              </div>
 
               {!isLoggedIn && (
                 <button

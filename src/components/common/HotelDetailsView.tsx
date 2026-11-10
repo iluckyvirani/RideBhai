@@ -47,10 +47,10 @@ export const HotelDetailsView: React.FC<HotelDetailsViewProps> = ({ hotel, onNee
           <button
             type="button"
             onClick={() => shareHotelListing(hotel)}
-            className="absolute top-2.5 right-2.5 p-2 rounded-xl bg-white/15 hover:bg-[#25D366] text-white transition-all flex items-center justify-center active-press"
+            className="absolute top-2.5 right-2.5 p-2.5 rounded-xl bg-black/60 backdrop-blur-sm border border-white/20 hover:bg-[#25D366] hover:border-[#25D366] text-white shadow-lg transition-all flex items-center justify-center active-press"
             title="Share hotel"
           >
-            <Share2 className="w-4 h-4" />
+            <Share2 className="w-5 h-5" />
           </button>
         </div>
 
@@ -87,21 +87,21 @@ export const HotelDetailsView: React.FC<HotelDetailsViewProps> = ({ hotel, onNee
       </div>
 
       <div>
-        <div className="flex items-center gap-1.5">
-          <h2 className="text-base font-extrabold text-[#1C1C1C] leading-snug">{hotel.title}</h2>
+        <div className="flex items-center gap-2 flex-wrap">
+          <h2 className="text-xl font-extrabold text-[#1C1C1C] leading-snug">{hotel.title}</h2>
           {hotel.starCategory ? (
-            <span className="shrink-0 px-2 py-0.5 rounded-md bg-[#1C1C1C] text-white text-[10px] font-extrabold whitespace-nowrap">
+            <span className="shrink-0 px-2.5 py-1 rounded-md bg-[#1C1C1C] text-white text-xs font-extrabold whitespace-nowrap">
               {hotel.starCategory}★ Hotel
             </span>
           ) : null}
         </div>
-        <p className="text-[11px] text-[#6B6B6B] font-bold flex items-center gap-1 mt-1">
-          <MapPin className="w-3.5 h-3.5 text-[#F15A24] shrink-0" />
+        <p className="text-sm text-[#6B6B6B] font-bold flex items-center gap-1.5 mt-1.5">
+          <MapPin className="w-4 h-4 text-[#F15A24] shrink-0" />
           {[hotel.address, hotel.city, hotel.state].filter(Boolean).join(', ')}
         </p>
-        <div className="flex items-center flex-wrap gap-2 mt-2">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF9F0] border border-[#FCE7C2] text-[11px] font-extrabold text-[#8A6A1C]">
-            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+        <div className="flex items-center flex-wrap gap-2 mt-2.5">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF9F0] border border-[#FCE7C2] text-sm font-extrabold text-[#8A6A1C]">
+            <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
             {ratingLabel(hotel.rating, hotel.ratingCount)}
             {hotel.ratingCount > 0 ? ' reviews' : ''}
           </span>
@@ -110,20 +110,20 @@ export const HotelDetailsView: React.FC<HotelDetailsViewProps> = ({ hotel, onNee
               href={hotel.mapUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EBF7F0] border border-[#B8E6CB] text-[11px] font-extrabold text-[#1B6B3A] active-press"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EBF7F0] border border-[#B8E6CB] text-sm font-extrabold text-[#1B6B3A] active-press"
             >
-              <MapPinned className="w-3.5 h-3.5" />
+              <MapPinned className="w-4 h-4" />
               View on Map
             </a>
           )}
         </div>
       </div>
 
-      <div className="p-3 rounded-2xl bg-[#FFF0EB] border border-[#FFD8CB] flex items-center justify-between">
+      <div className="p-3.5 rounded-2xl bg-[#FFF0EB] border border-[#FFD8CB] flex items-center justify-between">
         <div>
-          <p className="text-[9px] font-extrabold uppercase tracking-wide text-[#F15A24]">Price per night</p>
-          <p className="text-base font-extrabold text-[#1C1C1C] flex items-center mt-0.5">
-            <IndianRupee className="w-4 h-4" />
+          <p className="text-xs font-extrabold uppercase tracking-wide text-[#F15A24]">Price per night</p>
+          <p className="text-xl font-extrabold text-[#1C1C1C] flex items-center mt-0.5">
+            <IndianRupee className="w-5 h-5" />
             {hotel.priceLow.toLocaleString('en-IN')}
             {hotel.priceHigh > hotel.priceLow ? ` – ${hotel.priceHigh.toLocaleString('en-IN')}` : ''}
           </p>
@@ -131,23 +131,23 @@ export const HotelDetailsView: React.FC<HotelDetailsViewProps> = ({ hotel, onNee
       </div>
 
       {hotel.description && (
-        <div className="p-3 rounded-2xl bg-white border border-[#EBE5D8]">
-          <p className="text-[10px] font-extrabold uppercase text-[#6B6B6B] mb-1">About this hotel</p>
-          <p className="text-xs text-[#1C1C1C] leading-relaxed whitespace-pre-line">{hotel.description}</p>
+        <div className="p-3.5 rounded-2xl bg-white border border-[#EBE5D8]">
+          <p className="text-xs font-extrabold uppercase text-[#6B6B6B] mb-1.5">About this hotel</p>
+          <p className="text-sm text-[#1C1C1C] leading-relaxed whitespace-pre-line">{hotel.description}</p>
         </div>
       )}
 
       {hotel.nearbyPlaces.length > 0 && (
-        <div className="p-3 rounded-2xl bg-white border border-[#EBE5D8]">
-          <p className="text-[10px] font-extrabold uppercase text-[#6B6B6B] mb-2">Nearby places</p>
-          <div className="space-y-2">
+        <div className="p-3.5 rounded-2xl bg-white border border-[#EBE5D8]">
+          <p className="text-xs font-extrabold uppercase text-[#6B6B6B] mb-2.5">Nearby places</p>
+          <div className="space-y-2.5">
             {hotel.nearbyPlaces.map((place, i) => (
               <div key={place.name + i} className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#1C1C1C] flex items-center gap-1.5 min-w-0">
-                  <Navigation className="w-3.5 h-3.5 text-[#F15A24] shrink-0" />
+                <span className="text-sm font-bold text-[#1C1C1C] flex items-center gap-1.5 min-w-0">
+                  <Navigation className="w-4 h-4 text-[#F15A24] shrink-0" />
                   <span className="truncate">{place.name}</span>
                 </span>
-                <span className="text-[11px] font-extrabold text-[#6B6B6B] shrink-0">{place.distance}</span>
+                <span className="text-sm font-extrabold text-[#6B6B6B] shrink-0">{place.distance}</span>
               </div>
             ))}
           </div>
