@@ -528,6 +528,7 @@ export function useAppStore() {
       selfieDoc: string;
       selfieName?: string;
       city?: string;
+      referralCode?: string;
     }) => {
       if (!currentUserId) return;
       if (getToken()) {
@@ -543,6 +544,7 @@ export function useAppStore() {
             selfieDoc: data.selfieDoc,
             selfieName: data.selfieName,
             city: data.city?.trim(),
+            referralCode: data.referralCode?.trim() || undefined,
           },
         });
         await hydrateMe();

@@ -15,6 +15,7 @@ import {
   Landmark,
   LifeBuoy,
   Tag,
+  Gift,
 } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { UserRole } from '../../types';
@@ -34,6 +35,7 @@ interface PartnerProfileViewProps {
   onOpenMyBookings?: () => void;
   onOpenBankDetails?: () => void;
   onOpenSupportTickets?: () => void;
+  onOpenReferrals?: () => void;
 }
 
 export const PartnerProfileView: React.FC<PartnerProfileViewProps> = ({
@@ -46,6 +48,7 @@ export const PartnerProfileView: React.FC<PartnerProfileViewProps> = ({
   onOpenMyBookings,
   onOpenBankDetails,
   onOpenSupportTickets,
+  onOpenReferrals,
 }) => {
   const {
     currentUser,
@@ -292,6 +295,24 @@ export const PartnerProfileView: React.FC<PartnerProfileViewProps> = ({
           </p>
           <p className="text-[11px] text-[#6B6B6B] mt-1">
             Raise support tickets, track query progress, and view admin resolution notes.
+          </p>
+        </div>
+        <span className="text-[11px] font-extrabold text-[#F15A24] flex items-center gap-0.5">
+          Open <ChevronRight className="w-4 h-4" />
+        </span>
+      </button>
+
+      <button
+        type="button"
+        onClick={onOpenReferrals}
+        className="w-full p-4 rounded-3xl bg-white border border-[#EBE5D8] shadow-card flex items-center justify-between text-left active-press"
+      >
+        <div>
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#1C1C1C] flex items-center gap-2">
+            <Gift className="w-4 h-4 text-[#F15A24]" /> Refer & Earn
+          </p>
+          <p className="text-[11px] text-[#6B6B6B] mt-1">
+            Earn ₹200 to ₹500 per successful referral. Share your code and track your earnings.
           </p>
         </div>
         <span className="text-[11px] font-extrabold text-[#F15A24] flex items-center gap-0.5">

@@ -13,6 +13,7 @@ import { CarsBrowseView } from './components/rider/CarsBrowseView';
 import { ToursBrowseView } from './components/rider/ToursBrowseView';
 import { InquiriesView } from './components/common/InquiriesView';
 import { PartnerProfileView } from './components/partner/PartnerProfileView';
+import { ReferEarnView } from './components/partner/ReferEarnView';
 import { PartnerCarsView } from './components/partner/PartnerCarsView';
 import { PartnerDriversView } from './components/partner/PartnerDriversView';
 import { MyCarPostsView } from './components/partner/MyCarPostsView';
@@ -612,6 +613,7 @@ export function App() {
               onOpenMyBookings={() => navigateTab('my-bookings')}
               onOpenBankDetails={() => navigateTab('bank-details')}
               onOpenSupportTickets={() => navigateTab('support-tickets')}
+              onOpenReferrals={() => navigateTab('refer-earn')}
               onLogout={() => {
                 logoutUser();
                 exitToLanding('home');
@@ -622,6 +624,8 @@ export function App() {
           {activeTab === 'support-tickets' && (
             <SupportTicketsView onBack={() => navigateTab('profile')} />
           )}
+
+          {activeTab === 'refer-earn' && <ReferEarnView onBack={() => navigateTab('profile')} />}
 
           {activeTab === 'my-cars' && (
             <div className="p-4 rounded-3xl bg-white border border-[#EBE5D8] shadow-card pb-4">

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Camera, FileText, Mail, User, Building, BadgePercent, CheckCircle2, Images, MapPin } from 'lucide-react';
+import { Camera, FileText, Mail, User, Building, BadgePercent, CheckCircle2, Images, MapPin, Gift } from 'lucide-react';
 import { POPULAR_CITIES } from '../../data/cities';
 import { useAppStore } from '../../store/useAppStore';
 import { uploadToCloudinary, isPreviewableImage } from '../../lib/upload';
@@ -72,6 +72,10 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
   const [city, setCity] = useState(currentUser?.city || '');
   const [agencyName, setAgencyName] = useState(currentUser?.agencyName || '');
   const [gstNumber, setGstNumber] = useState(currentUser?.gstNumber || '');
+  const [referralCode, setReferralCode] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('ref')?.trim().toUpperCase() || '';
+  });
   const [aadhaarDoc, setAadhaarDoc] = useState(currentUser?.aadhaarDoc || '');
   const [aadhaarName, setAadhaarName] = useState(currentUser?.aadhaarName || '');
   const [selfieDoc, setSelfieDoc] = useState(currentUser?.selfieDoc || '');
@@ -138,6 +142,7 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
         aadhaarName,
         selfieDoc,
         selfieName,
+        referralCode,
       });
     } catch (err: any) {
       setError(err?.message || 'Could not save profile. Check the API is running.');
@@ -301,6 +306,18 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
               onChange={(e) => setGstNumber(e.target.value.toUpperCase())}
               className="mt-1 w-full px-3 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#EBE5D8] text-xs font-bold"
               placeholder="22AAAAA0000A1Z5"
+            />
+          </label>
+
+          <label className="block">
+            <span className="text-[10px] font-extrabold uppercase text-[#6B6B6B] flex items-center gap-1">
+              <Gift className="w-3 h-3" /> Referral code <span className="text-[#9A9A9A]">optional</span>
+            </span>
+            <input
+              value={referralCode}
+              onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+              className="mt-1 w-full px-3 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#EBE5D8] text-xs font-bold"
+              placeholder="e.g. RB-US-1234"
             />
           </label>
 

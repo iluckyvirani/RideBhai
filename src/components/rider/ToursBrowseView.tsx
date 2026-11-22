@@ -5,6 +5,7 @@ import { AgencyTripPost } from '../../types';
 import { DealChoiceActions } from '../common/ContactActions';
 import { PosterCard } from '../common/PosterCard';
 import { ListSkeleton } from '../common/SkeletonLoader';
+import { PromoBannerSlider } from '../common/PromoBannerSlider';
 import { shareTourListing } from '../../lib/share';
 import { formatTourId } from '../../lib/displayId';
 import {
@@ -118,6 +119,8 @@ export const ToursBrowseView: React.FC<ToursBrowseViewProps> = ({
           <X className="w-3 h-3" /> Clear filter · show all India
         </button>
       )}
+
+      <PromoBannerSlider placement="tours" />
 
       {listingsError && (
         <p className="text-xs font-bold text-red-600 bg-red-50 border border-red-100 p-3 rounded-2xl">{listingsError}</p>
