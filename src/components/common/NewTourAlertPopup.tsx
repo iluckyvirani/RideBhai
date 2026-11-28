@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { X, MapPin, Zap } from 'lucide-react';
-import { playTunTun } from '../../lib/sound';
+import { playBuzz } from '../../lib/sound';
 import type { TourAlert } from '../../hooks/useNewTourAlerts';
 
 interface NewTourAlertPopupProps {
@@ -13,7 +13,7 @@ const AUTO_DISMISS_MS = 6000;
 
 export const NewTourAlertPopup: React.FC<NewTourAlertPopupProps> = ({ alert, onDismiss, onView }) => {
   useEffect(() => {
-    playTunTun();
+    playBuzz(2);
     const timer = window.setTimeout(onDismiss, AUTO_DISMISS_MS);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps

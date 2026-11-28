@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../lib/api';
+import { playBuzz } from '../lib/sound';
 
 export type TourAlert = {
   id: string;
@@ -9,7 +10,7 @@ export type TourAlert = {
   createdAt: string;
 };
 
-const POLL_MS = 15000;
+const POLL_MS = 8000;
 const SEEN_KEY = 'rb_seen_tour_ids';
 
 function loadSeen(): Set<string> {
@@ -63,6 +64,11 @@ export function useNewTourAlerts(enabled: boolean) {
         if (!primedRef.current) {
           primedRef.current = true;
         } else if (fresh.length) {
+          try {
+            playBuzz(2);
+          } catch {
+            // ignore
+          }
           setQueue((q) => [...q, ...fresh]);
         }
       } catch {

@@ -78,7 +78,7 @@ export function App() {
   const [createOpen, setCreateOpen] = useState(false);
   const [awaitRatePrompt, setAwaitRatePrompt] = useState(false);
   const [ratePrompt, setRatePrompt] = useState<Deal | null>(null);
-  const { current: tourAlert, dismiss: dismissTourAlert } = useNewTourAlerts(isLoggedIn);
+  const { current: tourAlert, dismiss: dismissTourAlert } = useNewTourAlerts(true);
   const [legalSlug, setLegalSlug] = useState<LegalSlug | null>(() =>
     typeof window === 'undefined' ? null : hashLegalSlug()
   );
@@ -350,6 +350,18 @@ export function App() {
   if (appView === 'landing') {
     return (
       <>
+        {tourAlert && (
+          <div className="fixed top-4 left-3 right-3 z-[999] max-w-[430px] mx-auto">
+            <NewTourAlertPopup
+              alert={tourAlert}
+              onDismiss={dismissTourAlert}
+              onView={() => {
+                dismissTourAlert();
+                enterApp('tours');
+              }}
+            />
+          </div>
+        )}
         <LandingPage
           onSearchInitiated={handleLandingSearch}
           onOpenDriverPortal={() => enterApp('tours')}

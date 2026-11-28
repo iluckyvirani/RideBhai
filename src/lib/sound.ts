@@ -54,3 +54,19 @@ export function playTunTun(repeat = 2) {
     // ignore audio failures (autoplay blocked, no audio device, etc.)
   }
 }
+
+/** Distinct buzz alert for new tours & inquiries. */
+export function playBuzz(repeat = 3) {
+  const c = getCtx();
+  if (!c) return;
+  try {
+    unlock();
+    let t = 0;
+    for (let i = 0; i < repeat; i++) {
+      tone(c, 240, t, 0.16, 0.38, 'square');
+      t += 0.24;
+    }
+  } catch {
+    // ignore audio failures
+  }
+}
