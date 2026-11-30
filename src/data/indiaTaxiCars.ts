@@ -1,4 +1,7 @@
-export type CarBodyType = 'hatchback' | 'sedan' | 'suv' | 'muv' | 'traveler' | 'bus' | 'commercial';
+// Admin can add custom body types (e.g. "ecco") from the Car Types admin page,
+// so this is a plain string, not a fixed union — a hardcoded union would silently
+// make new admin-added types unselectable/invisible on the website.
+export type CarBodyType = string;
 
 export type TaxiCar = {
   id?: string;
@@ -8,7 +11,8 @@ export type TaxiCar = {
   seats: number;
 };
 
-export const CAR_BODY_TYPES: { id: CarBodyType; label: string }[] = [
+/** Built-in fallback if /listings/car-types is offline. Admin's Car Types page is the live source. */
+const DEFAULT_CAR_BODY_TYPES: { id: CarBodyType; label: string }[] = [
   { id: 'hatchback', label: 'Hatchback' },
   { id: 'sedan', label: 'Sedan' },
   { id: 'suv', label: 'SUV' },
@@ -17,6 +21,31 @@ export const CAR_BODY_TYPES: { id: CarBodyType; label: string }[] = [
   { id: 'bus', label: 'Bus' },
   { id: 'commercial', label: 'Commercial' },
 ];
+
+// Mutated in place (never reassigned) so every file that already did
+// `import { CAR_BODY_TYPES } from ...` keeps working and picks up admin's
+// live types automatically — no need to touch those call sites.
+export const CAR_BODY_TYPES: { id: CarBodyType; label: string }[] = [...DEFAULT_CAR_BODY_TYPES];
+
+const bodyTypeListeners = new Set<() => void>();
+
+export function getCarBodyTypes() {
+  return CAR_BODY_TYPES;
+}
+
+export function setCarBodyTypes(types: { id: string; label: string }[]) {
+  const next = types.length ? types : DEFAULT_CAR_BODY_TYPES;
+  CAR_BODY_TYPES.length = 0;
+  CAR_BODY_TYPES.push(...next);
+  bodyTypeListeners.forEach((fn) => fn());
+}
+
+export function subscribeCarBodyTypes(fn: () => void) {
+  bodyTypeListeners.add(fn);
+  return () => {
+    bodyTypeListeners.delete(fn);
+  };
+}
 
 /** Fallback if the API is offline. Admin catalog is the live source. */
 export const INDIA_TAXI_CARS: TaxiCar[] = [

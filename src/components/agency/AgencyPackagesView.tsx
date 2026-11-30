@@ -373,45 +373,29 @@ export const AgencyPackagesView: React.FC<AgencyPackagesViewProps> = ({ onNeedAu
             </div>
           </div>
 
-          {/* Auto-Pay / Auto-Renew Toggle */}
-          <div className="p-3.5 rounded-2xl bg-[#FAF6EE] border border-[#EBE5D8] flex items-center justify-between gap-3">
-            <div className="space-y-0.5">
-              <div className="flex items-center gap-1.5 text-xs font-black text-[#1C1C1C]">
-                <RefreshCw className={`w-3.5 h-3.5 text-[#F15A24] ${togglingAutoPay ? 'animate-spin' : ''}`} />
-                <span>Auto-Pay Subscription</span>
-                {subscription.auto_pay ? (
+          {/* Auto-Pay status card — hidden entirely per request (not removed, just never
+              renders: the `false &&` below). The in-app toggle was already hidden earlier
+              (see handleToggleAutoPay) because flipping this flag doesn't cancel the real
+              UPI AutoPay mandate on the bank/UPI app side. To actually stop Auto-Pay, the
+              user has to cancel the mandate in their own UPI app. */}
+          {false && subscription?.auto_pay && (
+            <div className="p-3.5 rounded-2xl bg-[#FAF6EE] border border-[#EBE5D8] flex items-center gap-3">
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-1.5 text-xs font-black text-[#1C1C1C]">
+                  <RefreshCw className="w-3.5 h-3.5 text-[#F15A24]" />
+                  <span>Auto-Pay Subscription</span>
                   <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EBF7EE] text-[#00A86B] border border-[#BDE8C7] flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#00A86B] animate-pulse"></span>
                     Enabled
                   </span>
-                ) : (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#8A8478] border border-[#EBE5D8]">
-                    Disabled
-                  </span>
-                )}
+                </div>
+                <p className="text-[11px] text-[#6B6B6B] leading-tight">
+                  Automatic renewal is ON so your car & tour listings stay active. To turn it off, cancel the
+                  AutoPay mandate in your UPI app (GPay, PhonePe, Paytm, etc.) — not here.
+                </p>
               </div>
-              <p className="text-[11px] text-[#6B6B6B] leading-tight">
-                {subscription.auto_pay
-                  ? 'Automatic renewal is ON so your car & tour listings stay active.'
-                  : 'Turn on Auto-Pay to seamlessly renew before plan expires.'}
-              </p>
             </div>
-            <button
-              type="button"
-              disabled={togglingAutoPay}
-              onClick={handleToggleAutoPay}
-              title={subscription.auto_pay ? 'Click to turn off Auto-Pay' : 'Click to turn on Auto-Pay'}
-              className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                subscription.auto_pay ? 'bg-[#00A86B]' : 'bg-[#D1C9BC]'
-              }`}
-            >
-              <span
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
-                  subscription.auto_pay ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
-          </div>
+          )}
 
           {/* Bottom status line */}
           <div className="pt-3 border-t border-[#F2ECE1] flex items-center justify-between text-[11px]">

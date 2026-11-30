@@ -1,14 +1,24 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Send, X } from 'lucide-react';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
 
 export const WhatsAppWidget: React.FC = () => {
   const settings = useSiteSettings();
   const [open, setOpen] = useState(false);
+  const [chatThreadOpen, setChatThreadOpen] = useState(false);
   const number = (settings?.whatsappNumber || '').replace(/[^0-9]/g, '');
   const message = settings?.whatsappMessage || 'Hi Ride Bhai! I need help with booking a car or tour.';
 
-  if (!settings || !number) return null;
+  // App.tsx dispatches this whenever an actual chat thread is open/closed — hide
+  // this floating button there so it doesn't sit on top of the chat composer's
+  // send button.
+  useEffect(() => {
+    const onChatThreadOpen = (e: Event) => setChatThreadOpen(Boolean((e as CustomEvent).detail));
+    window.addEventListener('rb:chat-thread-open', onChatThreadOpen);
+    return () => window.removeEventListener('rb:chat-thread-open', onChatThreadOpen);
+  }, []);
+
+  if (!settings || !number || chatThreadOpen) return null;
 
   const openChat = () => {
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');

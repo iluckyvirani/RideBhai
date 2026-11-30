@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useAppStore } from './store/useAppStore';
 import { api, getToken } from './lib/api';
-import { setTaxiCars, type TaxiCar } from './data/indiaTaxiCars';
+import { setTaxiCars, setCarBodyTypes, type TaxiCar } from './data/indiaTaxiCars';
 import { AppHeader } from './components/layout/AppHeader';
 import { BottomNav } from './components/layout/BottomNav';
 import { NotificationsModal } from './components/layout/NotificationsModal';
@@ -82,6 +82,14 @@ export function App() {
   const [legalSlug, setLegalSlug] = useState<LegalSlug | null>(() =>
     typeof window === 'undefined' ? null : hashLegalSlug()
   );
+
+  // Tell the globally-mounted WhatsAppWidget (rendered outside this component, in
+  // main.tsx) to hide itself while a chat thread is open — it otherwise floats
+  // right on top of the chat composer's send button.
+  useEffect(() => {
+    const open = activeTab === 'chat' && Boolean(chatThreadId);
+    window.dispatchEvent(new CustomEvent('rb:chat-thread-open', { detail: open }));
+  }, [activeTab, chatThreadId]);
 
   const openLegal = (slug: LegalSlug) => {
     setLegalSlug(slug);
@@ -267,6 +275,14 @@ export function App() {
             seats: Number(row.seats) || 5,
           }));
         if (mapped.length) setTaxiCars(mapped);
+      })
+      .catch(() => {
+        /* keep built-in fallback */
+      });
+    api<{ id: string; label: string }[]>('/listings/car-types')
+      .then((rows) => {
+        const mapped = (rows || []).filter((row) => row.id && row.label);
+        if (mapped.length) setCarBodyTypes(mapped);
       })
       .catch(() => {
         /* keep built-in fallback */

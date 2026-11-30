@@ -1131,6 +1131,37 @@ export function useAppStore() {
     [currentUserId, hydrateMe]
   );
 
+  const updateDriverProfile = useCallback(
+    async (driverId: string, data: Partial<DriverProfile>) => {
+      if (!currentUserId || !getToken()) return;
+      await api(`/me/drivers/${driverId}`, {
+        method: 'PATCH',
+        json: {
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          aadhaarDoc: data.aadhaarDoc,
+          selfieDoc: data.selfieDoc,
+          dlNumber: data.dlNumber,
+          dlDoc: data.dlDoc,
+          experienceYears: data.experienceYears,
+          experienceNote: data.experienceNote,
+        },
+      });
+      await hydrateMe();
+    },
+    [currentUserId, hydrateMe]
+  );
+
+  const deleteDriverProfile = useCallback(
+    async (driverId: string) => {
+      if (!currentUserId || !getToken()) return;
+      await api(`/me/drivers/${driverId}`, { method: 'DELETE' });
+      await hydrateMe();
+    },
+    [currentUserId, hydrateMe]
+  );
+
   const saveBankDetails = useCallback(
     async (data: BankDetails) => {
       if (!currentUserId) return;
@@ -1894,6 +1925,41 @@ export function useAppStore() {
     [currentUserId, hydrateMe]
   );
 
+  const updateVehicle = useCallback(
+    async (vehicleId: string, data: Partial<Vehicle>) => {
+      if (!currentUserId || !getToken()) return;
+      await api(`/me/vehicles/${vehicleId}`, {
+        method: 'PATCH',
+        json: {
+          make: data.make,
+          model: data.model,
+          year: data.year,
+          color: data.color,
+          plate: data.plate,
+          seats: data.seats,
+          fuelType: data.fuelType,
+          rcNumber: data.rcNumber,
+          rcDocument: data.rcDocument,
+          insuranceDocument: data.insuranceDocument,
+          currentCity: data.currentCity,
+          availability: data.availability,
+          toCity: data.toCity,
+        },
+      });
+      await hydrateMe();
+    },
+    [currentUserId, hydrateMe]
+  );
+
+  const deleteVehicle = useCallback(
+    async (vehicleId: string) => {
+      if (!currentUserId || !getToken()) return;
+      await api(`/me/vehicles/${vehicleId}`, { method: 'DELETE' });
+      await hydrateMe();
+    },
+    [currentUserId, hydrateMe]
+  );
+
   const updatePartnerCar = useCallback(
     (carId: string, updates: Partial<Vehicle>) => {
       updateDrivers((prev) =>
@@ -2225,6 +2291,8 @@ export function useAppStore() {
     canPostCar,
     canPostTour,
     saveDriverProfile,
+    updateDriverProfile,
+    deleteDriverProfile,
     saveBankDetails,
 
     // Role & Entity State
@@ -2301,6 +2369,8 @@ export function useAppStore() {
     updateAgencies,
     updateAgencyTripPosts,
     addPartnerCar,
+    updateVehicle,
+    deleteVehicle,
     updatePartnerCar,
     postCarListing,
     logInquiry,

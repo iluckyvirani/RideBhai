@@ -1,9 +1,10 @@
 import React, { useSyncExternalStore } from 'react';
 import {
-  CAR_BODY_TYPES,
+  getCarBodyTypes,
   getTaxiCars,
   makesForBody,
   modelsFor,
+  subscribeCarBodyTypes,
   subscribeTaxiCars,
   type CarBodyType,
 } from '../../data/indiaTaxiCars';
@@ -29,6 +30,7 @@ export function CarMakeModelSelect({
   allowAnyBody?: boolean;
 }) {
   const cars = useSyncExternalStore(subscribeTaxiCars, getTaxiCars, getTaxiCars);
+  const bodyTypes = useSyncExternalStore(subscribeCarBodyTypes, getCarBodyTypes, getCarBodyTypes);
   const makes = makesForBody(bodyType, cars);
   const models = make ? modelsFor(make, bodyType, cars) : [];
 
@@ -47,7 +49,7 @@ export function CarMakeModelSelect({
           className={`mt-1 ${selectClass}`}
         >
           <option value="">{allowAnyBody ? 'Any type' : 'Select type'}</option>
-          {CAR_BODY_TYPES.map((t) => (
+          {bodyTypes.map((t) => (
             <option key={t.id} value={t.id}>
               {t.label}
             </option>

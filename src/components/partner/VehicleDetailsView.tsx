@@ -1,13 +1,38 @@
-import React from 'react';
-import { Car, CheckCircle2, Clock, XCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { Car, CheckCircle2, Clock, Loader2, Pencil, Trash2, XCircle } from 'lucide-react';
 import type { Vehicle } from '../../types';
 import { isPreviewableImage } from '../../lib/upload';
+import { useAppStore } from '../../store/useAppStore';
+import { FilePick } from '../common/FilePick';
+import { CarMakeModelSelect } from '../common/CarMakeModelSelect';
+import { findTaxiCar, type CarBodyType } from '../../data/indiaTaxiCars';
 
 export const VehicleDetailsView: React.FC<{
   car: Vehicle;
   onBack: () => void;
 }> = ({ car, onBack }) => {
+  const { updateVehicle, deleteVehicle } = useAppStore();
   const status = car.verificationStatus || 'pending_verification';
+
+  const [editing, setEditing] = useState(false);
+  const [bodyType, setBodyType] = useState<CarBodyType | ''>('');
+  const [make, setMake] = useState(car.make || '');
+  const [model, setModel] = useState(car.model || '');
+  const [year, setYear] = useState(car.year ? String(car.year) : '');
+  const [color, setColor] = useState(car.color || '');
+  const [plate, setPlate] = useState(car.plate || '');
+  const [seats, setSeats] = useState(car.seats ? String(car.seats) : '');
+  const [fuelType, setFuelType] = useState(car.fuelType || '');
+  const [rcNumber, setRcNumber] = useState(car.rcNumber || '');
+  const [rcDocument, setRcDocument] = useState(car.rcDocument || '');
+  const [insuranceDocument, setInsuranceDocument] = useState(car.insuranceDocument || '');
+  const [editError, setEditError] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  const [deleting, setDeleting] = useState(false);
+  const [deleteBusy, setDeleteBusy] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+
   const specs = [
     ['Number plate', car.plate],
     ['Make', car.make],
@@ -18,6 +43,142 @@ export const VehicleDetailsView: React.FC<{
     ['Fuel', car.fuelType || '—'],
     ['RC number', car.rcNumber || '—'],
   ];
+
+  const saveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (saving || !car.id) return;
+    if (!plate.trim() || !make.trim() || !model.trim()) {
+      setEditError('Enter make, model and number plate.');
+      return;
+    }
+    if (!rcDocument) {
+      setEditError('Upload the vehicle RC document.');
+      return;
+    }
+    setEditError('');
+    try {
+      setSaving(true);
+      await updateVehicle(car.id, {
+        make,
+        model,
+        year: year ? Number(year) : undefined,
+        color,
+        plate,
+        seats: seats ? Number(seats) : undefined,
+        fuelType: fuelType as Vehicle['fuelType'],
+        rcNumber,
+        rcDocument,
+        insuranceDocument,
+      });
+      setEditing(false);
+    } catch (err: any) {
+      setEditError(err?.message || 'Could not update vehicle.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const confirmDelete = async () => {
+    if (!car.id) return;
+    setDeleteError('');
+    try {
+      setDeleteBusy(true);
+      await deleteVehicle(car.id);
+      onBack();
+    } catch (err: any) {
+      setDeleteError(err?.message || 'Could not remove vehicle.');
+      setDeleteBusy(false);
+    }
+  };
+
+  if (editing) {
+    return (
+      <div className="space-y-3">
+        <button type="button" onClick={() => setEditing(false)} className="text-xs font-extrabold text-[#F15A24]">
+          ← Cancel edit
+        </button>
+        <form onSubmit={saveEdit} className="p-4 rounded-3xl bg-[#FAF6EE] border border-[#EBE5D8] space-y-2.5">
+          <CarMakeModelSelect
+            bodyType={bodyType}
+            make={make}
+            model={model}
+            allowAnyBody
+            onBodyType={setBodyType}
+            onMake={setMake}
+            onModel={(next) => {
+              setModel(next);
+              const match = findTaxiCar(make, next);
+              if (match && !seats) setSeats(String(match.seats));
+            }}
+          />
+          <div className="grid grid-cols-2 gap-2">
+            <input
+              value={year}
+              onChange={(e) => setYear(e.target.value)}
+              type="number"
+              placeholder="Year"
+              className="px-3 py-2 rounded-xl bg-white border border-[#EBE5D8] text-xs font-bold"
+            />
+            <input
+              value={color}
+              onChange={(e) => setColor(e.target.value)}
+              placeholder="Color"
+              className="px-3 py-2 rounded-xl bg-white border border-[#EBE5D8] text-xs font-bold"
+            />
+            <input
+              value={plate}
+              onChange={(e) => setPlate(e.target.value)}
+              placeholder="Number plate *"
+              required
+              className="px-3 py-2 rounded-xl bg-white border border-[#EBE5D8] text-xs font-bold"
+            />
+            <input
+              value={seats}
+              onChange={(e) => setSeats(e.target.value)}
+              type="number"
+              placeholder="Seats"
+              className="px-3 py-2 rounded-xl bg-white border border-[#EBE5D8] text-xs font-bold"
+            />
+            <select
+              value={fuelType}
+              onChange={(e) => setFuelType(e.target.value)}
+              className="px-3 py-2 rounded-xl bg-white border border-[#EBE5D8] text-xs font-bold"
+            >
+              <option value="">Fuel type</option>
+              <option value="petrol">Petrol</option>
+              <option value="diesel">Diesel</option>
+              <option value="cng">CNG</option>
+              <option value="electric">Electric</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+            <input
+              value={rcNumber}
+              onChange={(e) => setRcNumber(e.target.value)}
+              placeholder="RC number"
+              className="px-3 py-2 rounded-xl bg-white border border-[#EBE5D8] text-xs font-bold"
+            />
+          </div>
+          <FilePick label="RC document *" value={rcDocument} onChange={(url) => setRcDocument(url)} />
+          <FilePick label="Insurance document" value={insuranceDocument} onChange={(url) => setInsuranceDocument(url)} />
+          {editError && <p className="text-[11px] font-bold text-red-600 bg-red-50 p-2 rounded-xl">{editError}</p>}
+          <p className="text-[10px] text-[#8A8478]">Editing resends this vehicle to admin for verification.</p>
+          <button
+            type="submit"
+            disabled={saving}
+            className="w-full py-2.5 rounded-2xl brand-gradient text-white text-xs font-extrabold disabled:opacity-60 flex items-center justify-center gap-2"
+          >
+            {saving ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" /> Saving…
+              </>
+            ) : (
+              'Save changes'
+            )}
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3">
@@ -94,6 +255,54 @@ export const VehicleDetailsView: React.FC<{
           <p className="text-[11px] text-[#6B6B6B]">No documents attached.</p>
         )}
       </div>
+
+      {car.id && (
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            className="flex-1 py-2.5 rounded-2xl bg-[#F2EEE4] text-[#1C1C1C] text-xs font-extrabold flex items-center justify-center gap-1.5"
+          >
+            <Pencil className="w-3.5 h-3.5" /> Edit
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setDeleteError('');
+              setDeleting(true);
+            }}
+            className="flex-1 py-2.5 rounded-2xl bg-red-50 text-red-600 text-xs font-extrabold flex items-center justify-center gap-1.5"
+          >
+            <Trash2 className="w-3.5 h-3.5" /> Delete
+          </button>
+        </div>
+      )}
+
+      {deleting && (
+        <div className="p-3 rounded-2xl bg-red-50 border border-red-200 space-y-2">
+          <p className="text-[11px] font-bold text-red-700">
+            Remove this vehicle from your account? Admin will still be able to see it was deleted by you.
+          </p>
+          {deleteError && <p className="text-[11px] font-bold text-red-700">{deleteError}</p>}
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setDeleting(false)}
+              className="flex-1 py-2 rounded-xl bg-white border border-red-200 text-[#1C1C1C] text-[11px] font-extrabold"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={confirmDelete}
+              disabled={deleteBusy}
+              className="flex-1 py-2 rounded-xl bg-red-600 text-white text-[11px] font-extrabold disabled:opacity-60 flex items-center justify-center gap-1.5"
+            >
+              {deleteBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Yes, delete'}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
