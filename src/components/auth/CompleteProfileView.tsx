@@ -125,7 +125,11 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
       return;
     }
     if (!aadhaarDoc) {
-      setError('Upload your Aadhaar photo or PDF.');
+      setError('Upload your Aadhaar photo or PDF (front side).');
+      return;
+    }
+    if (!aadhaarDocBack) {
+      setError('Upload your Aadhaar photo or PDF (back side).');
       return;
     }
     if (!selfieDoc) {
@@ -142,7 +146,7 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
         gstNumber,
         city,
         aadhaarDoc,
-        aadhaarDocBack: aadhaarDocBack || undefined,
+        aadhaarDocBack,
         aadhaarName,
         selfieDoc,
         selfieName,
@@ -166,7 +170,7 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
             {rejected ? 'Update your profile' : 'Complete your profile'}
           </h1>
           <p className="text-xs text-[#6B6B6B] mt-1 leading-relaxed">
-            Required: name, email, city, Aadhaar upload, selfie. GST and travel agency name are optional.
+            Required: name, email, city, Aadhaar upload (front and back), selfie. GST and travel agency name are optional.
             After this you can browse the app. Booking cars and tours needs admin verification plus a plan.
           </p>
         </div>
@@ -259,7 +263,7 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
 
           <div>
             <span className="text-[10px] font-extrabold uppercase text-[#6B6B6B] flex items-center gap-1">
-              <FileText className="w-3 h-3" /> Aadhaar upload (back side) <span className="text-[#9A9A9A]">optional</span>
+              <FileText className="w-3 h-3" /> Aadhaar upload (back side) *
             </span>
             <PhotoPickButtons
               accept="image/*,.pdf"

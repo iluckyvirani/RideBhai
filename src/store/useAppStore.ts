@@ -524,7 +524,7 @@ export function useAppStore() {
       agencyName?: string;
       gstNumber?: string;
       aadhaarDoc: string;
-      aadhaarDocBack?: string;
+      aadhaarDocBack: string;
       aadhaarName?: string;
       selfieDoc: string;
       selfieName?: string;
