@@ -77,6 +77,7 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
     return new URLSearchParams(window.location.search).get('ref')?.trim().toUpperCase() || '';
   });
   const [aadhaarDoc, setAadhaarDoc] = useState(currentUser?.aadhaarDoc || '');
+  const [aadhaarDocBack, setAadhaarDocBack] = useState(currentUser?.aadhaarDocBack || '');
   const [aadhaarName, setAadhaarName] = useState(currentUser?.aadhaarName || '');
   const [selfieDoc, setSelfieDoc] = useState(currentUser?.selfieDoc || '');
   const [selfieName, setSelfieName] = useState(currentUser?.selfieName || '');
@@ -86,7 +87,7 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
 
   const handleFile = async (
     file: File | undefined,
-    kind: 'aadhaar' | 'selfie'
+    kind: 'aadhaar' | 'aadhaarBack' | 'selfie'
   ) => {
     if (!file) return;
     setError('');
@@ -96,6 +97,8 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
       if (kind === 'aadhaar') {
         setAadhaarDoc(uploaded.url);
         setAadhaarName(uploaded.name);
+      } else if (kind === 'aadhaarBack') {
+        setAadhaarDocBack(uploaded.url);
       } else {
         setSelfieDoc(uploaded.url);
         setSelfieName(uploaded.name);
@@ -139,6 +142,7 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
         gstNumber,
         city,
         aadhaarDoc,
+        aadhaarDocBack: aadhaarDocBack || undefined,
         aadhaarName,
         selfieDoc,
         selfieName,
@@ -250,6 +254,35 @@ export const CompleteProfileView: React.FC<{ embedded?: boolean }> = ({ embedded
             )}
             {isPreviewableImage(aadhaarDoc) && (
               <img src={aadhaarDoc} alt="Aadhaar preview" className="mt-2 h-20 rounded-xl object-cover" />
+            )}
+          </div>
+
+          <div>
+            <span className="text-[10px] font-extrabold uppercase text-[#6B6B6B] flex items-center gap-1">
+              <FileText className="w-3 h-3" /> Aadhaar upload (back side) <span className="text-[#9A9A9A]">optional</span>
+            </span>
+            <PhotoPickButtons
+              accept="image/*,.pdf"
+              capture="environment"
+              onPick={(file) => handleFile(file, 'aadhaarBack')}
+            />
+            <button
+              type="button"
+              onClick={() => setAadhaarDocBack(DEMO_IMAGE)}
+              className="mt-1.5 text-[11px] font-extrabold text-[#F15A24]"
+            >
+              Use demo Aadhaar back
+            </button>
+            {uploading === 'aadhaarBack' && (
+              <p className="text-[11px] font-bold text-[#F15A24] mt-1">Uploading Aadhaar back…</p>
+            )}
+            {aadhaarDocBack && (
+              <p className="text-[11px] font-bold text-[#00A86B] mt-1 flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Aadhaar back attached
+              </p>
+            )}
+            {isPreviewableImage(aadhaarDocBack) && (
+              <img src={aadhaarDocBack} alt="Aadhaar back preview" className="mt-2 h-20 rounded-xl object-cover" />
             )}
           </div>
 

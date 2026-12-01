@@ -487,6 +487,7 @@ export interface AppUser {
   agencyName?: string;
   gstNumber?: string;
   aadhaarDoc?: string;
+  aadhaarDocBack?: string;
   aadhaarName?: string;
   selfieDoc?: string;
   selfieName?: string;

@@ -524,6 +524,7 @@ export function useAppStore() {
       agencyName?: string;
       gstNumber?: string;
       aadhaarDoc: string;
+      aadhaarDocBack?: string;
       aadhaarName?: string;
       selfieDoc: string;
       selfieName?: string;
@@ -540,6 +541,7 @@ export function useAppStore() {
             agencyName: data.agencyName,
             gstNumber: data.gstNumber,
             aadhaarDoc: data.aadhaarDoc,
+            aadhaarDocBack: data.aadhaarDocBack,
             aadhaarName: data.aadhaarName,
             selfieDoc: data.selfieDoc,
             selfieName: data.selfieName,
@@ -560,6 +562,7 @@ export function useAppStore() {
                 agencyName: data.agencyName?.trim() || undefined,
                 gstNumber: data.gstNumber?.trim() || undefined,
                 aadhaarDoc: data.aadhaarDoc,
+                aadhaarDocBack: data.aadhaarDocBack,
                 aadhaarName: data.aadhaarName,
                 selfieDoc: data.selfieDoc,
                 selfieName: data.selfieName,

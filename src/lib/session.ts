@@ -9,6 +9,7 @@ export type ServerUser = {
   agency_name?: string | null;
   gst_number?: string | null;
   aadhaar_doc?: string | null;
+  aadhaar_doc_back?: string | null;
   aadhaar_name?: string | null;
   selfie_doc?: string | null;
   selfie_name?: string | null;
@@ -109,6 +110,7 @@ export function mapServerUser(
     agencyName: row.agency_name || undefined,
     gstNumber: row.gst_number || undefined,
     aadhaarDoc: row.aadhaar_doc || undefined,
+    aadhaarDocBack: row.aadhaar_doc_back || undefined,
     aadhaarName: row.aadhaar_name || undefined,
     selfieDoc: row.selfie_doc || undefined,
     selfieName: row.selfie_name || undefined,
