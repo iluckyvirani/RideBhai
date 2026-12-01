@@ -26,6 +26,9 @@ export const VehicleDetailsView: React.FC<{
   const [rcNumber, setRcNumber] = useState(car.rcNumber || '');
   const [rcDocument, setRcDocument] = useState(car.rcDocument || '');
   const [insuranceDocument, setInsuranceDocument] = useState(car.insuranceDocument || '');
+  const [ownerAadhaarFront, setOwnerAadhaarFront] = useState(car.ownerAadhaarFront || '');
+  const [ownerAadhaarBack, setOwnerAadhaarBack] = useState(car.ownerAadhaarBack || '');
+  const [ownerContactNumber, setOwnerContactNumber] = useState(car.ownerContactNumber || '');
   const [editError, setEditError] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -42,6 +45,7 @@ export const VehicleDetailsView: React.FC<{
     ['Seats', car.seats ? String(car.seats) : '—'],
     ['Fuel', car.fuelType || '—'],
     ['RC number', car.rcNumber || '—'],
+    ['Owner contact', car.ownerContactNumber ? `+91 ${car.ownerContactNumber}` : '—'],
   ];
 
   const saveEdit = async (e: React.FormEvent) => {
@@ -69,6 +73,9 @@ export const VehicleDetailsView: React.FC<{
         rcNumber,
         rcDocument,
         insuranceDocument,
+        ownerAadhaarFront: ownerAadhaarFront || undefined,
+        ownerAadhaarBack: ownerAadhaarBack || undefined,
+        ownerContactNumber: ownerContactNumber || undefined,
       });
       setEditing(false);
     } catch (err: any) {
@@ -160,6 +167,24 @@ export const VehicleDetailsView: React.FC<{
           </div>
           <FilePick label="RC document *" value={rcDocument} onChange={(url) => setRcDocument(url)} />
           <FilePick label="Insurance document" value={insuranceDocument} onChange={(url) => setInsuranceDocument(url)} />
+          <input
+            value={ownerContactNumber}
+            onChange={(e) => setOwnerContactNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
+            placeholder="Vehicle owner's contact number"
+            className="w-full px-3 py-2 rounded-xl bg-white border border-[#EBE5D8] text-xs font-bold"
+          />
+          <FilePick
+            label="Vehicle owner's Aadhaar (front)"
+            value={ownerAadhaarFront}
+            capture="environment"
+            onChange={(url) => setOwnerAadhaarFront(url)}
+          />
+          <FilePick
+            label="Vehicle owner's Aadhaar (back)"
+            value={ownerAadhaarBack}
+            capture="environment"
+            onChange={(url) => setOwnerAadhaarBack(url)}
+          />
           {editError && <p className="text-[11px] font-bold text-red-600 bg-red-50 p-2 rounded-xl">{editError}</p>}
           <p className="text-[10px] text-[#8A8478]">Editing resends this vehicle to admin for verification.</p>
           <button
@@ -251,7 +276,27 @@ export const VehicleDetailsView: React.FC<{
             />
           </div>
         )}
-        {!car.rcDocument && !car.insuranceDocument && (
+        {car.ownerAadhaarFront && isPreviewableImage(car.ownerAadhaarFront) && (
+          <div>
+            <p className="text-[10px] font-extrabold text-[#8A8478] mb-1">Vehicle owner's Aadhaar (front)</p>
+            <img
+              src={car.ownerAadhaarFront}
+              alt="Owner Aadhaar front"
+              className="w-full max-h-56 object-contain rounded-2xl bg-[#FAF6EE] border border-[#EBE5D8]"
+            />
+          </div>
+        )}
+        {car.ownerAadhaarBack && isPreviewableImage(car.ownerAadhaarBack) && (
+          <div>
+            <p className="text-[10px] font-extrabold text-[#8A8478] mb-1">Vehicle owner's Aadhaar (back)</p>
+            <img
+              src={car.ownerAadhaarBack}
+              alt="Owner Aadhaar back"
+              className="w-full max-h-56 object-contain rounded-2xl bg-[#FAF6EE] border border-[#EBE5D8]"
+            />
+          </div>
+        )}
+        {!car.rcDocument && !car.insuranceDocument && !car.ownerAadhaarFront && !car.ownerAadhaarBack && (
           <p className="text-[11px] text-[#6B6B6B]">No documents attached.</p>
         )}
       </div>

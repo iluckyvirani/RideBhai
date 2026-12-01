@@ -25,6 +25,9 @@ export interface Vehicle {
   pucCertificateNumber?: string;
   pucExpiryDate?: string;
   pucDocument?: string;
+  ownerAadhaarFront?: string;
+  ownerAadhaarBack?: string;
+  ownerContactNumber?: string;
   image?: string;
   isPrimary?: boolean;
   currentCity?: string;
@@ -452,9 +455,11 @@ export interface DriverProfile {
   email: string;
   phone: string;
   aadhaarDoc?: string;
+  aadhaarDocBack?: string;
   selfieDoc?: string;
   dlNumber?: string;
   dlDoc?: string;
+  dlDocBack?: string;
   experienceYears: number;
   experienceNote?: string;
   completed: boolean;

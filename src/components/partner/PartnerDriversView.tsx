@@ -11,9 +11,11 @@ type DriverForm = {
   email: string;
   phone: string;
   aadhaarDoc: string;
+  aadhaarDocBack: string;
   selfieDoc: string;
   dlNumber: string;
   dlDoc: string;
+  dlDocBack: string;
   experienceYears: string;
   experienceNote: string;
 };
@@ -23,9 +25,11 @@ const emptyForm: DriverForm = {
   email: '',
   phone: '',
   aadhaarDoc: '',
+  aadhaarDocBack: '',
   selfieDoc: '',
   dlNumber: '',
   dlDoc: '',
+  dlDocBack: '',
   experienceYears: '',
   experienceNote: '',
 };
@@ -87,8 +91,10 @@ const DriverFormFields: React.FC<{ form: DriverForm; setForm: (f: DriverForm) =>
       placeholder="DL number *"
       className="w-full px-3 py-2 rounded-xl bg-white border border-[#EBE5D8] text-xs font-bold tracking-wide"
     />
-    <FilePick label="Driving licence *" value={form.dlDoc} capture="environment" onChange={(url) => setForm({ ...form, dlDoc: url })} />
-    <FilePick label="Driver Aadhaar *" value={form.aadhaarDoc} capture="environment" onChange={(url) => setForm({ ...form, aadhaarDoc: url })} />
+    <FilePick label="Driving licence (front) *" value={form.dlDoc} capture="environment" onChange={(url) => setForm({ ...form, dlDoc: url })} />
+    <FilePick label="Driving licence (back)" value={form.dlDocBack} capture="environment" onChange={(url) => setForm({ ...form, dlDocBack: url })} />
+    <FilePick label="Driver Aadhaar (front) *" value={form.aadhaarDoc} capture="environment" onChange={(url) => setForm({ ...form, aadhaarDoc: url })} />
+    <FilePick label="Driver Aadhaar (back)" value={form.aadhaarDocBack} capture="environment" onChange={(url) => setForm({ ...form, aadhaarDocBack: url })} />
     <FilePick label="Driver selfie *" value={form.selfieDoc} capture="user" onChange={(url) => setForm({ ...form, selfieDoc: url })} />
   </>
 );
@@ -132,9 +138,11 @@ export const PartnerDriversView: React.FC = () => {
         email: form.email.trim(),
         phone: form.phone.trim(),
         aadhaarDoc: form.aadhaarDoc,
+        aadhaarDocBack: form.aadhaarDocBack || undefined,
         selfieDoc: form.selfieDoc,
         dlNumber: form.dlNumber.replace(/\s+/g, '').toUpperCase(),
         dlDoc: form.dlDoc,
+        dlDocBack: form.dlDocBack || undefined,
         experienceYears: Number(form.experienceYears),
         experienceNote: form.experienceNote.trim() || undefined,
         completed: true,
@@ -157,9 +165,11 @@ export const PartnerDriversView: React.FC = () => {
       email: driver.email || '',
       phone: driver.phone || '',
       aadhaarDoc: driver.aadhaarDoc || '',
+      aadhaarDocBack: driver.aadhaarDocBack || '',
       selfieDoc: driver.selfieDoc || '',
       dlNumber: driver.dlNumber || '',
       dlDoc: driver.dlDoc || '',
+      dlDocBack: driver.dlDocBack || '',
       experienceYears: driver.experienceYears != null ? String(driver.experienceYears) : '',
       experienceNote: driver.experienceNote || '',
     });
@@ -181,9 +191,11 @@ export const PartnerDriversView: React.FC = () => {
         email: editForm.email.trim(),
         phone: editForm.phone.trim(),
         aadhaarDoc: editForm.aadhaarDoc,
+        aadhaarDocBack: editForm.aadhaarDocBack || undefined,
         selfieDoc: editForm.selfieDoc,
         dlNumber: editForm.dlNumber.replace(/\s+/g, '').toUpperCase(),
         dlDoc: editForm.dlDoc,
+        dlDocBack: editForm.dlDocBack || undefined,
         experienceYears: Number(editForm.experienceYears),
         experienceNote: editForm.experienceNote.trim() || undefined,
       });
@@ -358,19 +370,31 @@ export const PartnerDriversView: React.FC = () => {
                 {driver.dlNumber && (
                   <p className="text-[11px] font-bold text-[#1C1C1C]">DL {driver.dlNumber}</p>
                 )}
-                {(driver.aadhaarDoc || driver.selfieDoc || driver.dlDoc) && (
-                  <div className="flex gap-2">
+                {(driver.aadhaarDoc || driver.aadhaarDocBack || driver.selfieDoc || driver.dlDoc || driver.dlDocBack) && (
+                  <div className="flex gap-2 flex-wrap">
                     {driver.dlDoc &&
                       (isPreviewableImage(driver.dlDoc) ? (
-                        <img src={driver.dlDoc} alt="DL" className="w-16 h-16 rounded-xl object-cover border border-[#EBE5D8]" />
+                        <img src={driver.dlDoc} alt="DL front" className="w-16 h-16 rounded-xl object-cover border border-[#EBE5D8]" />
                       ) : (
-                        <span className="text-[10px] font-extrabold text-[#00A86B]">DL attached</span>
+                        <span className="text-[10px] font-extrabold text-[#00A86B]">DL front attached</span>
+                      ))}
+                    {driver.dlDocBack &&
+                      (isPreviewableImage(driver.dlDocBack) ? (
+                        <img src={driver.dlDocBack} alt="DL back" className="w-16 h-16 rounded-xl object-cover border border-[#EBE5D8]" />
+                      ) : (
+                        <span className="text-[10px] font-extrabold text-[#00A86B]">DL back attached</span>
                       ))}
                     {driver.aadhaarDoc &&
                       (isPreviewableImage(driver.aadhaarDoc) ? (
-                        <img src={driver.aadhaarDoc} alt="Aadhaar" className="w-16 h-16 rounded-xl object-cover border border-[#EBE5D8]" />
+                        <img src={driver.aadhaarDoc} alt="Aadhaar front" className="w-16 h-16 rounded-xl object-cover border border-[#EBE5D8]" />
                       ) : (
-                        <span className="text-[10px] font-extrabold text-[#00A86B]">Aadhaar attached</span>
+                        <span className="text-[10px] font-extrabold text-[#00A86B]">Aadhaar front attached</span>
+                      ))}
+                    {driver.aadhaarDocBack &&
+                      (isPreviewableImage(driver.aadhaarDocBack) ? (
+                        <img src={driver.aadhaarDocBack} alt="Aadhaar back" className="w-16 h-16 rounded-xl object-cover border border-[#EBE5D8]" />
+                      ) : (
+                        <span className="text-[10px] font-extrabold text-[#00A86B]">Aadhaar back attached</span>
                       ))}
                     {driver.selfieDoc &&
                       (isPreviewableImage(driver.selfieDoc) ? (

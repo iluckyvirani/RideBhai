@@ -24,6 +24,9 @@ export const PartnerCarsView: React.FC = () => {
   const [rcNumber, setRcNumber] = useState('');
   const [rcDocument, setRcDocument] = useState('');
   const [insuranceDocument, setInsuranceDocument] = useState('');
+  const [ownerAadhaarFront, setOwnerAadhaarFront] = useState('');
+  const [ownerAadhaarBack, setOwnerAadhaarBack] = useState('');
+  const [ownerContactNumber, setOwnerContactNumber] = useState('');
   const [carError, setCarError] = useState('');
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState('');
@@ -53,6 +56,9 @@ export const PartnerCarsView: React.FC = () => {
       rcNumber,
       rcDocument,
       insuranceDocument,
+      ownerAadhaarFront: ownerAadhaarFront || undefined,
+      ownerAadhaarBack: ownerAadhaarBack || undefined,
+      ownerContactNumber: ownerContactNumber || undefined,
       isPrimary: partnerCars.length === 0,
     };
     try {
@@ -72,6 +78,9 @@ export const PartnerCarsView: React.FC = () => {
       setRcNumber('');
       setRcDocument('');
       setInsuranceDocument('');
+      setOwnerAadhaarFront('');
+      setOwnerAadhaarBack('');
+      setOwnerContactNumber('');
       setSuccess('Vehicle added successfully. Pending verification.');
     } catch (err: any) {
       setCarError(err?.message || 'Could not save vehicle.');
@@ -172,6 +181,24 @@ export const PartnerCarsView: React.FC = () => {
             label="Insurance document"
             value={insuranceDocument}
             onChange={(url) => setInsuranceDocument(url)}
+          />
+          <input
+            value={ownerContactNumber}
+            onChange={(e) => setOwnerContactNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
+            placeholder="Vehicle owner's contact number"
+            className="w-full px-3 py-2 rounded-xl bg-white border border-[#EBE5D8] text-xs font-bold"
+          />
+          <FilePick
+            label="Vehicle owner's Aadhaar (front)"
+            value={ownerAadhaarFront}
+            capture="environment"
+            onChange={(url) => setOwnerAadhaarFront(url)}
+          />
+          <FilePick
+            label="Vehicle owner's Aadhaar (back)"
+            value={ownerAadhaarBack}
+            capture="environment"
+            onChange={(url) => setOwnerAadhaarBack(url)}
           />
           {carError && (
             <p className="text-[11px] font-bold text-red-600 bg-red-50 p-2 rounded-xl">{carError}</p>
