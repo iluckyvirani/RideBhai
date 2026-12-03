@@ -183,3 +183,77 @@ export const DealChoiceActions: React.FC<DealChoiceActionsProps> = ({
     </div>
   );
 };
+
+interface CallWhatsAppActionsProps {
+  phone: string;
+  whatsapp?: string;
+  message?: string;
+  /** Pass false when the listing owner currently has no active plan/package — this gates
+   * on the OWNER's plan, not the viewer's (unlike DealChoiceActions/BookContactActions). */
+  ownerPlanActive?: boolean;
+  lockReason?: string;
+}
+
+/** Direct Call / WhatsApp buttons styled like DealChoiceActions (orange + black), but
+ * these open real tel:/wa.me links instead of starting an in-app chat. */
+export const CallWhatsAppActions: React.FC<CallWhatsAppActionsProps> = ({
+  phone,
+  whatsapp,
+  message,
+  ownerPlanActive = true,
+  lockReason,
+}) => {
+  const wa = toWhatsAppNumber(whatsapp || phone);
+  const text = encodeURIComponent(message || 'Hi, I saw your car listing on Ride Bhai and want to book.');
+  const locked = !ownerPlanActive || !phone;
+
+  return (
+    <div className="space-y-2">
+      <div className="grid grid-cols-2 gap-2">
+        {locked ? (
+          <button
+            type="button"
+            disabled
+            className="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl text-white font-extrabold text-[11px] bg-[#F15A24]/35 cursor-not-allowed"
+          >
+            <Lock className="w-3.5 h-3.5" />
+            Call
+          </button>
+        ) : (
+          <a
+            href={`tel:${phone}`}
+            className="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl text-white font-extrabold text-[11px] bg-[#F15A24] active-press"
+          >
+            <Phone className="w-4 h-4" />
+            Call
+          </a>
+        )}
+        {locked ? (
+          <button
+            type="button"
+            disabled
+            className="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl text-white font-extrabold text-[11px] bg-[#1C1C1C]/35 cursor-not-allowed"
+          >
+            <Lock className="w-3.5 h-3.5" />
+            WhatsApp
+          </button>
+        ) : (
+          <a
+            href={`https://wa.me/${wa}?text=${text}`}
+            target="_blank"
+            rel="noreferrer"
+            className="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl text-white font-extrabold text-[11px] bg-[#1C1C1C] active-press"
+          >
+            <MessageCircle className="w-4 h-4" />
+            WhatsApp
+          </a>
+        )}
+      </div>
+      {locked && (
+        <p className="text-[11px] font-bold text-[#8A2B09] bg-[#FFF0EB] border border-[#FFD8CB] rounded-2xl p-2.5">
+          {lockReason || 'This partner currently has no active plan, so Call and WhatsApp are unavailable.'}
+        </p>
+      )}
+    </div>
+  );
+};

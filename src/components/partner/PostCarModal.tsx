@@ -45,6 +45,9 @@ export const PostCarModal: React.FC<PostCarModalProps> = ({
   const [bookingTime, setBookingTime] = useState('');
   const [availableTillDate, setAvailableTillDate] = useState('');
   const [availableTillTime, setAvailableTillTime] = useState('');
+  const [contactPhone, setContactPhone] = useState('');
+  const [whatsappNumber, setWhatsappNumber] = useState('');
+  const [sameAsContact, setSameAsContact] = useState(true);
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -61,10 +64,13 @@ export const PostCarModal: React.FC<PostCarModalProps> = ({
     setBookingTime('');
     setAvailableTillDate('');
     setAvailableTillTime('');
+    setContactPhone(currentUser?.phone || '');
+    setWhatsappNumber('');
+    setSameAsContact(true);
     setNotes('');
     setError('');
     setSubmitting(false);
-  }, [isOpen]);
+  }, [isOpen, currentUser?.phone]);
 
   if (!isOpen) return null;
 
@@ -99,6 +105,18 @@ export const PostCarModal: React.FC<PostCarModalProps> = ({
       setError('Enter the to city for the X → Y route.');
       return;
     }
+    const contactDigits = contactPhone.replace(/\D/g, '');
+    if (contactDigits.length !== 10) {
+      setError('Enter a valid 10-digit contact number for Call.');
+      return;
+    }
+    if (!sameAsContact) {
+      const waDigits = whatsappNumber.replace(/\D/g, '');
+      if (waDigits.length !== 10) {
+        setError('Enter a valid 10-digit WhatsApp number, or use the same as contact number.');
+        return;
+      }
+    }
     if (!bookingDate || !bookingTime) {
       setError('Enter available from date and time.');
       return;
@@ -122,6 +140,8 @@ export const PostCarModal: React.FC<PostCarModalProps> = ({
         availability,
         currentCity: currentCity.trim(),
         toCity: availability === 'route' ? toCity.trim() : undefined,
+        contactPhone: contactDigits,
+        whatsappNumber: sameAsContact ? undefined : whatsappNumber.replace(/\D/g, ''),
         bookingDate,
         bookingTime,
         availableTillDate,
@@ -241,6 +261,38 @@ export const PostCarModal: React.FC<PostCarModalProps> = ({
               className="mt-1 w-full px-3 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#EBE5D8] text-xs font-bold"
             />
           </label>
+
+          <label className="block text-[10px] font-extrabold uppercase text-[#6B6B6B]">
+            Contact number (for Call button) *
+            <input
+              value={contactPhone}
+              onChange={(e) => setContactPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+              placeholder="10-digit number buyers can call"
+              className="mt-1 w-full px-3 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#EBE5D8] text-xs font-bold"
+            />
+          </label>
+
+          <label className="flex items-center gap-2 text-[11px] font-bold text-[#1C1C1C]">
+            <input
+              type="checkbox"
+              checked={sameAsContact}
+              onChange={(e) => setSameAsContact(e.target.checked)}
+              className="w-4 h-4 accent-[#F15A24]"
+            />
+            WhatsApp number is same as contact number
+          </label>
+
+          {!sameAsContact && (
+            <label className="block text-[10px] font-extrabold uppercase text-[#6B6B6B]">
+              WhatsApp number (for WhatsApp button) *
+              <input
+                value={whatsappNumber}
+                onChange={(e) => setWhatsappNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                placeholder="10-digit WhatsApp number"
+                className="mt-1 w-full px-3 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#EBE5D8] text-xs font-bold"
+              />
+            </label>
+          )}
 
           <div className="flex gap-2">
             <button

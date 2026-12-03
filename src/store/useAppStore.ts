@@ -1997,6 +1997,8 @@ export function useAppStore() {
       availability: 'citywide' | 'route';
       currentCity: string;
       toCity?: string;
+      contactPhone: string;
+      whatsappNumber?: string;
       bookingDate?: string;
       bookingTime?: string;
       availableTillDate?: string;
@@ -2030,6 +2032,8 @@ export function useAppStore() {
           availability: data.availability,
           currentCity: data.currentCity,
           toCity: data.toCity,
+          contactPhone: data.contactPhone,
+          whatsappNumber: data.whatsappNumber,
           bookingDate: data.bookingDate,
           bookingTime: data.bookingTime,
           availableTillDate: data.availableTillDate,

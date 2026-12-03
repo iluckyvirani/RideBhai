@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Car, MapPin, X, IndianRupee, Navigation, Calendar, ChevronDown, ChevronUp, Share2, Tag } from 'lucide-react';
 import type { CarListing } from '../../types';
 import { useAppStore } from '../../store/useAppStore';
-import { DealChoiceActions } from '../common/ContactActions';
+import { DealChoiceActions, CallWhatsAppActions } from '../common/ContactActions';
 import { PosterCard } from '../common/PosterCard';
 import { ListSkeleton } from '../common/SkeletonLoader';
 import { shareCarListing } from '../../lib/share';
@@ -322,6 +322,7 @@ export const CarsBrowseView: React.FC<CarsBrowseViewProps> = ({
                 Your listing
               </p>
             ) : (
+            <>
             <DealChoiceActions
               onNeedUnlock={onNeedUnlock}
               phone={car.partnerPhone}
@@ -335,6 +336,14 @@ export const CarsBrowseView: React.FC<CarsBrowseViewProps> = ({
                 await openDeal({ listingType: 'car', listingId: car.id, channel: 'ridebhai' });
               }}
             />
+            <CallWhatsAppActions
+              phone={car.contactPhone || car.partnerPhone}
+              whatsapp={car.whatsappNumber || car.contactPhone || car.partnerWhatsapp}
+              message={`Hi ${car.partnerName}, I’m ${myName}. I want to book your ${car.carName} (₹${car.fullCarPrice}) listed on Ride Bhai.`}
+              ownerPlanActive={car.isOwnerPlanActive}
+              lockReason="This partner's plan has expired, so Call and WhatsApp are unavailable until they renew."
+            />
+            </>
             )}
           </div>
         </article>

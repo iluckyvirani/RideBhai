@@ -51,6 +51,9 @@ export interface CarListing {
   partnerName: string;
   partnerPhone: string;
   partnerWhatsapp: string;
+  contactPhone?: string;
+  whatsappNumber?: string;
+  isOwnerPlanActive?: boolean;
   partnerCity: string;
   partnerPersonName?: string;
   partnerSelfie?: string;
