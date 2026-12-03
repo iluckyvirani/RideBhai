@@ -42,7 +42,8 @@ export const MyCarPostsView: React.FC = () => {
                   {listing.availability === 'route'
                     ? `${listing.currentCity} → ${listing.toCity}`
                     : `Currently in ${listing.currentCity} · All India`}
-                  {' · '}₹{listing.fullCarPrice.toLocaleString('en-IN')}
+                  {' · '}
+                  {listing.fullCarPrice > 0 ? `₹${listing.fullCarPrice.toLocaleString('en-IN')}` : 'Send quotation'}
                   {listing.driverName ? ` · ${listing.driverName}` : ''}
                 </p>
                 {(listing.bookingDate || listing.availableTillDate) && (

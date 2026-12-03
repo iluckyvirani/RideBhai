@@ -157,7 +157,9 @@ export function shareCarListing(car: {
     `🚕 *Available Car on Ride Bhai*`,
     `🚘 *Car:* ${car.carName} (${car.seats} Seater)`,
     `📍 *Location / Route:* ${location}`,
-    `💰 *Full Car Price:* ₹${car.fullCarPrice.toLocaleString('en-IN')}`,
+    car.fullCarPrice > 0
+      ? `💰 *Full Car Price:* ₹${car.fullCarPrice.toLocaleString('en-IN')}`
+      : `💬 *Pricing:* Send quotation (contact for best price)`,
     date ? `📅 *Booking Date:* ${date}` : '',
     car.partnerName ? `👤 *Partner:* ${car.partnerName}` : '',
   ].filter(Boolean);

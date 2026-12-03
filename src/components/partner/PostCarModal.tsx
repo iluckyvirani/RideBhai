@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { X, Car } from 'lucide-react';
+import { X, Car, IndianRupee } from 'lucide-react';
 import { POPULAR_CITIES } from '../../data/cities';
 import { useAppStore } from '../../store/useAppStore';
 
@@ -37,6 +37,7 @@ export const PostCarModal: React.FC<PostCarModalProps> = ({
 
   const [carId, setCarId] = useState('');
   const [driverId, setDriverId] = useState('');
+  const [pricingMode, setPricingMode] = useState<'fixed' | 'quotation'>('fixed');
   const [price, setPrice] = useState('');
   const [availability, setAvailability] = useState<'citywide' | 'route'>('citywide');
   const [currentCity, setCurrentCity] = useState('');
@@ -56,6 +57,7 @@ export const PostCarModal: React.FC<PostCarModalProps> = ({
     if (!isOpen) return;
     setCarId('');
     setDriverId('');
+    setPricingMode('fixed');
     setPrice('');
     setAvailability('citywide');
     setCurrentCity('');
@@ -92,9 +94,10 @@ export const PostCarModal: React.FC<PostCarModalProps> = ({
       setError('Choose a verified driver.');
       return;
     }
-    const amount = Number(price);
-    if (!price || Number.isNaN(amount) || amount <= 0) {
-      setError('Enter a full car price.');
+    const isQuotation = pricingMode === 'quotation';
+    const amount = isQuotation ? 0 : Number(price);
+    if (!isQuotation && (!price || Number.isNaN(amount) || amount <= 0)) {
+      setError('Enter a full car price, or switch to "Send Quotation".');
       return;
     }
     if (!currentCity.trim()) {
@@ -251,16 +254,54 @@ export const PostCarModal: React.FC<PostCarModalProps> = ({
             </label>
           )}
 
-          <label className="block text-[10px] font-extrabold uppercase text-[#6B6B6B]">
-            Full car price (₹)
-            <input
-              type="number"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-              placeholder="Enter price"
-              className="mt-1 w-full px-3 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#EBE5D8] text-xs font-bold"
-            />
-          </label>
+          <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#FFF5F0] to-[#FAF6EE] border border-[#FFD8CB] space-y-2.5">
+            <span className="text-xs font-extrabold text-[#1C1C1C] flex items-center gap-1.5">
+              <IndianRupee className="w-4 h-4 text-[#F15A24]" />
+              Car Pricing
+            </span>
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-white border border-[#EBE5D8]">
+              <button
+                type="button"
+                onClick={() => setPricingMode('fixed')}
+                className={`py-2 rounded-lg text-xs font-extrabold transition-all ${
+                  pricingMode === 'fixed' ? 'bg-[#1C1C1C] text-white shadow-xs' : 'text-[#6B6B6B] hover:text-[#1C1C1C]'
+                }`}
+              >
+                Fixed Price
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPricingMode('quotation');
+                  setPrice('');
+                }}
+                className={`py-2 rounded-lg text-xs font-extrabold transition-all ${
+                  pricingMode === 'quotation' ? 'bg-[#F15A24] text-white shadow-xs' : 'text-[#6B6B6B] hover:text-[#F15A24]'
+                }`}
+              >
+                Send Quotation
+              </button>
+            </div>
+            {pricingMode === 'fixed' ? (
+              <label className="block text-[10px] font-extrabold uppercase text-[#6B6B6B]">
+                Full car price (₹) *
+                <input
+                  type="number"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  placeholder="Enter price"
+                  className="mt-1 w-full px-3 py-2.5 rounded-xl bg-white border border-[#EBE5D8] text-xs font-bold"
+                />
+              </label>
+            ) : (
+              <div className="p-3 rounded-xl bg-white border border-[#FFD8CB] text-[11px] text-[#A33B12] space-y-1">
+                <p className="font-extrabold text-[#F15A24] flex items-center gap-1.5">💬 Open for Best Quotations</p>
+                <p className="text-[#6B6B6B] leading-relaxed">
+                  No fixed price entered. Buyers will contact you directly (Call/WhatsApp/Chat) for your best quote.
+                </p>
+              </div>
+            )}
+          </div>
 
           <label className="block text-[10px] font-extrabold uppercase text-[#6B6B6B]">
             Contact number (for Call button) *

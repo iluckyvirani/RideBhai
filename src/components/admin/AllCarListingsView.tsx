@@ -99,8 +99,14 @@ export const AllCarListingsView: React.FC = () => {
               </div>
               <div className="text-right">
                 <p className="text-sm font-extrabold text-[#F15A24] flex items-center justify-end gap-0.5">
-                  <IndianRupee className="w-3.5 h-3.5" />
-                  {c.fullCarPrice.toLocaleString('en-IN')}
+                  {c.fullCarPrice > 0 ? (
+                    <>
+                      <IndianRupee className="w-3.5 h-3.5" />
+                      {c.fullCarPrice.toLocaleString('en-IN')}
+                    </>
+                  ) : (
+                    'Quotation'
+                  )}
                 </p>
                 <p className="text-[10px] font-bold text-[#6B6B6B]">{c.status}</p>
               </div>

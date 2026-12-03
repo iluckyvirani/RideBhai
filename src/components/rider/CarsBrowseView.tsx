@@ -236,11 +236,20 @@ export const CarsBrowseView: React.FC<CarsBrowseViewProps> = ({
               </div>
               <div className="flex items-center gap-2">
                 <div className="text-right">
-                  <p className="text-sm font-extrabold text-[#F15A24] flex items-center justify-end">
-                    <IndianRupee className="w-3.5 h-3.5" />
-                    {car.fullCarPrice.toLocaleString('en-IN')}
-                  </p>
-                  <p className="text-[10px] font-bold text-[#6B6B6B]">Full car</p>
+                  {car.fullCarPrice > 0 ? (
+                    <>
+                      <p className="text-sm font-extrabold text-[#F15A24] flex items-center justify-end">
+                        <IndianRupee className="w-3.5 h-3.5" />
+                        {car.fullCarPrice.toLocaleString('en-IN')}
+                      </p>
+                      <p className="text-[10px] font-bold text-[#6B6B6B]">Full car</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-sm font-extrabold text-[#F15A24]">Send quotation</p>
+                      <p className="text-[10px] font-bold text-[#6B6B6B]">Ask for best price</p>
+                    </>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -327,7 +336,12 @@ export const CarsBrowseView: React.FC<CarsBrowseViewProps> = ({
               onNeedUnlock={onNeedUnlock}
               phone={car.partnerPhone}
               whatsapp={car.partnerWhatsapp}
-              message={`Hi ${car.partnerName}, I’m ${myName}. I want to book your ${car.carName} (₹${car.fullCarPrice}) listed on Ride Bhai.`}
+              directLabel={car.fullCarPrice > 0 ? 'Message direct' : 'Send quotation'}
+              message={
+                car.fullCarPrice > 0
+                  ? `Hi ${car.partnerName}, I’m ${myName}. I want to book your ${car.carName} (₹${car.fullCarPrice}) listed on Ride Bhai.`
+                  : `Hi ${car.partnerName}, I’m ${myName}. Please send me your best quotation for ${car.carName} listed on Ride Bhai.`
+              }
               onDirect={async () => {
                 const result = await openDeal({ listingType: 'car', listingId: car.id, channel: 'direct' });
                 onDealWithRideBhai?.(result.thread.id);
@@ -339,7 +353,11 @@ export const CarsBrowseView: React.FC<CarsBrowseViewProps> = ({
             <CallWhatsAppActions
               phone={car.contactPhone || car.partnerPhone}
               whatsapp={car.whatsappNumber || car.contactPhone || car.partnerWhatsapp}
-              message={`Hi ${car.partnerName}, I’m ${myName}. I want to book your ${car.carName} (₹${car.fullCarPrice}) listed on Ride Bhai.`}
+              message={
+                car.fullCarPrice > 0
+                  ? `Hi ${car.partnerName}, I’m ${myName}. I want to book your ${car.carName} (₹${car.fullCarPrice}) listed on Ride Bhai.`
+                  : `Hi ${car.partnerName}, I’m ${myName}. Please send me your best quotation for ${car.carName} listed on Ride Bhai.`
+              }
               ownerPlanActive={car.isOwnerPlanActive}
               lockReason="This partner's plan has expired, so Call and WhatsApp are unavailable until they renew."
             />
