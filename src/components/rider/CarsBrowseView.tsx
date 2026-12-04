@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Car, MapPin, X, IndianRupee, Navigation, Calendar, ChevronDown, ChevronUp, Share2, Tag } from 'lucide-react';
 import type { CarListing } from '../../types';
 import { useAppStore } from '../../store/useAppStore';
-import { DealChoiceActions, CallWhatsAppActions } from '../common/ContactActions';
+import { CallWhatsAppActions } from '../common/ContactActions';
 import { PosterCard } from '../common/PosterCard';
 import { ListSkeleton } from '../common/SkeletonLoader';
 import { shareCarListing } from '../../lib/share';
@@ -99,7 +99,7 @@ export const CarsBrowseView: React.FC<CarsBrowseViewProps> = ({
   onNeedUnlock,
   onDealWithRideBhai,
 }) => {
-  const { getFilteredCarListings, openDeal, currentUser, listingsLoading, listingsError } =
+  const { getFilteredCarListings, currentUser, listingsLoading, listingsError } =
     useAppStore();
   const [draft, setDraft] = useState<BrowseFilterValues>({
     ...EMPTY_BROWSE_FILTERS,
@@ -331,26 +331,8 @@ export const CarsBrowseView: React.FC<CarsBrowseViewProps> = ({
                 Your listing
               </p>
             ) : (
-            <>
-            <DealChoiceActions
-              onNeedUnlock={onNeedUnlock}
-              phone={car.partnerPhone}
-              whatsapp={car.partnerWhatsapp}
-              directLabel={car.fullCarPrice > 0 ? 'Message direct' : 'Send quotation'}
-              message={
-                car.fullCarPrice > 0
-                  ? `Hi ${car.partnerName}, I’m ${myName}. I want to book your ${car.carName} (₹${car.fullCarPrice}) listed on Ride Bhai.`
-                  : `Hi ${car.partnerName}, I’m ${myName}. Please send me your best quotation for ${car.carName} listed on Ride Bhai.`
-              }
-              onDirect={async () => {
-                const result = await openDeal({ listingType: 'car', listingId: car.id, channel: 'direct' });
-                onDealWithRideBhai?.(result.thread.id);
-              }}
-              onRideBhai={async () => {
-                await openDeal({ listingType: 'car', listingId: car.id, channel: 'ridebhai' });
-              }}
-            />
             <CallWhatsAppActions
+              onNeedUnlock={onNeedUnlock}
               phone={car.contactPhone || car.partnerPhone}
               whatsapp={car.whatsappNumber || car.contactPhone || car.partnerWhatsapp}
               message={
@@ -359,9 +341,8 @@ export const CarsBrowseView: React.FC<CarsBrowseViewProps> = ({
                   : `Hi ${car.partnerName}, I’m ${myName}. Please send me your best quotation for ${car.carName} listed on Ride Bhai.`
               }
               ownerPlanActive={car.isOwnerPlanActive}
-              lockReason="This partner's plan has expired, so Call and WhatsApp are unavailable until they renew."
+              ownerLockReason="This partner's plan has expired, so Call and WhatsApp are unavailable until they renew."
             />
-            </>
             )}
           </div>
         </article>
